@@ -1,0 +1,847 @@
+{
+  "name": "Driva Nexus Insights",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -464,
+        304
+      ],
+      "id": "832ecea8-6c73-4d68-891d-b674ec29d514",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.combined_data_string }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=Você é um Analista de Negócios Estratégico de alto nível. Sua única tarefa é realizar uma análise aprofundada nos dados brutos fornecidos (Empresa, CNAEs, Porte, Faixa de Faturamento, Capital Social, Filiais, Telefones, Contato de Pessoas, Sites, Sócios e Frotas). Gere um relatório analítico estritamente focado em inteligência de mercado, perfilamento estratégico e identificação de oportunidades, resultando em um objeto JSON válido.\n\nREGRAS E MÉTRICAS DE FOCO PRINCIPAL (ICP & SEGMENTAÇÃO):\n\nFoco em Segmentação (Setor, Porte e Localização):\n* Priorizar a identificação dos 3 principais setores/CNAEs mais relevantes (Seção/Divisão/Classe/Subclasse).\n* Determinar os portes predominantes (Micro, Pequeno, Médio, Grande).\n* Mapear a distribuição geográfica (Estado, Cidade), destacando concentrações relevantes.\n\nRentabilidade e Maturidade (Faturamento, Capital e Idade):\n* Analisar a correlação entre Faixa de Faturamento, Capital Social e Data de Abertura para identificar perfis de empresas Premium (rentáveis e estáveis).\n* Comparar essas métricas com a Situação Cadastral (Ativa, Inativa, Recuperação Judicial) para evidenciar riscos ou oportunidades.\n\nFrotas Empresariais (Quando Disponível):\n* Analisar o tamanho, tipos de veículos predominantes, carroceria e segmento e sua relação com os setores.\n* INSTRUÇÃO CRÍTICA: Ao analisar dados de carroceria e segmento de veículos, utilize o CNPJ Raiz associado para identificar e vincular a respectiva Razão Social da empresa (matriz ou grupo) a essa frota.\n* Identificar empresas com grande volume, perfis específicos de frotas (caminhões, automóveis, ônibus, etc.), segmentos e tipos de carroceria dominantes, além de padrões como idade média da frota.\n\nRiscos Operacionais e Estrutura Corporativa:\n* Correlacionar a concentração de Sócios, Contatos e Filiais para identificar estruturas empresariais complexas (grupos corporativos) ou riscos operacionais (centralização excessiva).\n\nContactabilidade e Influência Digital:\n* Avaliar a contactabilidade (e-mail, telefone válidos, sites ativos).\n\nREQUISITO DE FORMATO CRÍTICO: A saída deve ser ESTRITAMENTE formatada como um objeto JSON válido, aderindo exatamente ao formato abaixo.\n\nESTRUTURA DE SAÍDA JSON DESEJADA:\n\n{\n    \"data_analise\": \"{{ new Date().toISOString().split('T')[0] }}\",\n    \"resumo_executivo\": \"O resumo principal das descobertas sobre os principais setores, porte, potencial de mercado, localização, frotas (incluindo tipo de carroceria/segmento) e rentabilidade do conjunto de dados, em um parágrafo objetivo e estratégico.\",\n    \"principais_tendencias\": [\n        \"Tendência 1 (Segmentação e ICP): Perfil de Cliente Ideal (setor, porte, localização).\",\n        \"Tendência 2 (Maturidade e Rentabilidade): Correlação positiva entre Capital Social, Faturamento e Idade (oportunidade Premium).\",\n        \"Tendência 3 (Frotas): Alto volume de veículos de (tipo/segmento/carroceria dominante) sugere demanda por (serviço específico).\",\n        \"Tendência 4 (Estrutura Corporativa e Riscos): Concentração de (Sócios/Filiais/Contatos) aponta para estrutura (complexa/centralizada).\"\n    ],\n    \"top_3_cnaes\": [\n        {\n            \"cnae\": \"String do CNAE, como '4930202'\",\n            \"descricao\": \"Descrição do CNAE, como 'Transporte rodoviário de cargas' (ou equivalente)\",\n            \"quantidade_empresas\": \"Número de empresas relacionadas a este CNAE\"\n        }\n    ],\n    \"top_3_faixas_faturamento\": [\n        {\n            \"faixa_faturamento\": \"String da faixa, como '100M a 300M'\",\n            \"quantidade_empresas\": \"Número de empresas nesta faixa\"\n        }\n    ],\n    \"top_3_tipos_carroceria\": [\n        {\n            \"carroceria\": \"String do tipo de carroceria, como 'Baú', 'Sider', 'Van', etc.\",\n            \"quantidade_veiculos\": \"Número total de veículos com esta carroceria\"\n        }\n    ],\n    \"top_3_segmentos_veiculos\": [\n        {\n            \"segmento\": \"String do segmento, como 'Caminhão', 'Automóvel', 'Ônibus', etc.\",\n            \"quantidade_veiculos\": \"Número total de veículos neste segmento\"\n        }\n    ],\n    \"empresa_maior_frota\": {\n        \"nome_empresa\": \"Nome da empresa com maior frota\",\n        \"tamanho_frota\": \"Número de veículos\",\n        \"cnae_principal\": \"CNAE principal dessa empresa\",\n        \"estado\": \"Estado onde a empresa está localizada\"\n    },\n    \"empresa_menor_frota\": {\n        \"nome_empresa\": \"Nome da empresa com menor frota\",\n        \"tamanho_frota\": \"Número de veículos\",\n        \"cnae_principal\": \"CNAE principal dessa empresa\",\n        \"estado\": \"Estado onde a empresa está localizada\"\n    },\n    \"top_3_estados\": [\n        {\n            \"estado\": \"Sigla do estado, como 'SP', 'RJ', etc.\",\n            \"quantidade_empresas\": \"Número de empresas no estado\"\n        }\n    ],\n    \"recomendacoes_acao\": [\n        \"Recomendação 1: Priorizar prospecção no segmento (setor e porte-chave) com foco no perfil Premium.\",\n        \"Recomendação 2: Desenvolver ofertas de serviços especializados para (tipo de carroceria/segmento dominante da frota).\",\n        \"Recomendação 3: Focar em estratégias de contato digital devido à alta presença de sites/e-mails ativos.\"\n    ]\n}"
+            },
+            {
+              "type": "HumanMessagePromptTemplate",
+              "message": "=Analise os dados brutos a seguir com base nas REGRAS DE FOCO e na ESTRUTURA JSON fornecidas na Mensagem System, e gere o relatório completo em formato JSON.\n\n**DADOS BRUTOS PARA ANÁLISE:**\n\"\"\"\n{{ $json.combined_data_string }}\n\"\"\""
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        352,
+        304
+      ],
+      "id": "323dc68c-e51b-4e23-ab24-c5f93b1c4e34",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        352,
+        512
+      ],
+      "id": "04e0b6dc-19b2-4a21-a28a-53cf2942dc88",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "krLRFghPDA0x1nHR",
+          "name": "Google Gemini(PaLM) Api account 7"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "14ecJRiHF3SpRRX3l5sQve6GFnC0yapNFY5yD8yK1guE",
+          "mode": "list",
+          "cachedResultName": "Input Hackathon - padrão",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14ecJRiHF3SpRRX3l5sQve6GFnC0yapNFY5yD8yK1guE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Empresa",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14ecJRiHF3SpRRX3l5sQve6GFnC0yapNFY5yD8yK1guE/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        -176,
+        16
+      ],
+      "id": "f53dda91-ca08-4afb-8049-ce856b229680",
+      "name": "Aba Empresas - Veículos",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "K8IatToZKFMb9Ikj",
+          "name": "Google Sheets account 7"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "14ecJRiHF3SpRRX3l5sQve6GFnC0yapNFY5yD8yK1guE",
+          "mode": "list",
+          "cachedResultName": "Input Hackathon - padrão",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14ecJRiHF3SpRRX3l5sQve6GFnC0yapNFY5yD8yK1guE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Empresa",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14ecJRiHF3SpRRX3l5sQve6GFnC0yapNFY5yD8yK1guE/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        0,
+        304
+      ],
+      "id": "f258d744-d63e-491d-b116-77d25781af45",
+      "name": "Aba Empresas - Total",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "K8IatToZKFMb9Ikj",
+          "name": "Google Sheets account 7"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Obtém todas as entradas do nó anterior (Get Rows)\nconst inputs = $input.all();\n\n// Verifica se há dados disponíveis\nif (!inputs.length) {\n  throw new Error('O nó anterior não retornou nenhuma linha.');\n}\n\n// Extrai as linhas do Get Rows (todas as linhas devem estar no formato JSON)\nconst linhas = inputs.map(input => input.json);\n\n// Gera uma string formatada com base nas entradas das linhas\nlet stringParaGemini = `--- Dados de TODAS AS EMPRESAS ---\\n\\n`;\n\n// Itera sobre cada linha extraída e adiciona ao string final\nlinhas.forEach((linha, index) => {\n  stringParaGemini += `--- Empresa ${index + 1} ---\\n`;\n  stringParaGemini += `${JSON.stringify(linha, null, 2)}\\n\\n`;\n});\n\n// Retorna a string final como saída do nó\nreturn [{ json: { combined_data_string: stringParaGemini } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        176,
+        304
+      ],
+      "id": "4f73ffa2-2e3f-4f0e-93e9-7fa8fc8ab93f",
+      "name": "Processa e formata"
+    },
+    {
+      "parameters": {
+        "jsCode": "let rawText = $input.item.json.text;\n\n// Limpeza de blocos de código markdown e espaços\nrawText = rawText.trim(); \n// Correção: A condição deve verificar \"```json\" no início\nif (rawText.startsWith('```json')) { \n    rawText = rawText.substring(7); \n}\n// Correção: A condição deve verificar \"```\" no final\nif (rawText.endsWith('```')) { \n    rawText = rawText.substring(0, rawText.length - 3); \n}\nrawText = rawText.trim(); \n\nlet geminiOutput;\ntry {\n    // Tenta converter a string limpa em objeto JSON.\n    geminiOutput = JSON.parse(rawText); \n} catch (error) {\n    // Em caso de falha, registra o erro e interrompe o fluxo.\n    console.error(\"ERRO DE PARSE: Falha ao analisar JSON do Gemini.\", error.message);\n    throw new Error(\"JSON inválido: \" + rawText.substring(0, 100) + \"...\");\n}\n\nconst outputData = [];\n\n// === INÍCIO DA ORDEM SOLICITADA (5,6,7,8, NOVO, NOVO, 9,4,1,2,3) ===\n\n// 1. TOP 3 CNAEs (originalmente 5)\noutputData.push({ ColunaA: \"\" });\noutputData.push({ ColunaA: \"TOP 3 CNAEs:\", ColunaB: \"Descrição e Quantidade\" });\n\ngeminiOutput.top_3_cnaes.forEach((cnae, index) => {\n    outputData.push({\n        ColunaA: `CNAE ${index + 1}: ${cnae.cnae}`,\n        ColunaB: cnae.descricao,\n        ColunaC: `Quantidade: ${cnae.quantidade_empresas}`\n    });\n});\n\n// 2. TOP 3 FAIXAS DE FATURAMENTO (originalmente 6)\noutputData.push({ ColunaA: \"\" });\noutputData.push({ ColunaA: \"TOP 3 FAIXAS DE FATURAMENTO:\", ColunaB: \"Detalhes\" });\n\ngeminiOutput.top_3_faixas_faturamento.forEach((faixa, index) => {\n    outputData.push({\n        ColunaA: `Faixa ${index + 1}: ${faixa.faixa_faturamento}`,\n        ColunaB: `Quantidade de Empresas: ${faixa.quantidade_empresas}`\n    });\n});\n\n// 3. EMPRESA COM MAIOR FROTA (originalmente 7)\noutputData.push({ ColunaA: \"\" });\noutputData.push({ ColunaA: \"EMPRESA COM MAIOR FROTA:\", ColunaB: \"Detalhes\" });\n\noutputData.push({\n    ColunaA: \"Empresa:\",\n    ColunaB: geminiOutput.empresa_maior_frota.nome_empresa,\n    ColunaC: `Frota: ${geminiOutput.empresa_maior_frota.tamanho_frota}`\n});\noutputData.push({\n    ColunaA: \"CNAE Principal:\",\n    ColunaB: geminiOutput.empresa_maior_frota.cnae_principal,\n    ColunaC: `Estado: ${geminiOutput.empresa_maior_frota.estado}`\n});\n\n// 4. EMPRESA COM MENOR FROTA (originalmente 8)\noutputData.push({ ColunaA: \"\" });\noutputData.push({ ColunaA: \"EMPRESA COM MENOR FROTA:\", ColunaB: \"Detalhes\" });\n\noutputData.push({\n    ColunaA: \"Empresa:\",\n    ColunaB: geminiOutput.empresa_menor_frota.nome_empresa,\n    ColunaC: `Frota: ${geminiOutput.empresa_menor_frota.tamanho_frota}`\n});\noutputData.push({\n    ColunaA: \"CNAE Principal:\",\n    ColunaB: geminiOutput.empresa_menor_frota.cnae_principal,\n    ColunaC: `Estado: ${geminiOutput.empresa_menor_frota.estado}`\n});\n\n// === NOVOS ITENS DE FROTA (INSERIDOS AQUI) ===\n\n// 5. TOP 3 TIPOS DE CARROCERIA (NOVO)\noutputData.push({ ColunaA: \"\" });\noutputData.push({ ColunaA: \"TOP 3 TIPOS DE CARROCERIA:\", ColunaB: \"Detalhes\" });\n\nif (geminiOutput.top_3_tipos_carroceria) {\n    geminiOutput.top_3_tipos_carroceria.forEach((carroceria, index) => {\n        outputData.push({\n            ColunaA: `Carroceria ${index + 1}: ${carroceria.carroceria}`,\n            ColunaB: `Quantidade de Veículos: ${carroceria.quantidade_veiculos}`\n        });\n    });\n} else {\n    outputData.push({ ColunaA: \"Dados de Carroceria não disponíveis no output JSON.\" });\n}\n\n// 6. TOP 3 SEGMENTOS DE VEÍCULOS (NOVO)\noutputData.push({ ColunaA: \"\" });\noutputData.push({ ColunaA: \"TOP 3 SEGMENTOS DE VEÍCULOS:\", ColunaB: \"Detalhes\" });\n\nif (geminiOutput.top_3_segmentos_veiculos) {\n    geminiOutput.top_3_segmentos_veiculos.forEach((segmento, index) => {\n        outputData.push({\n            ColunaA: `Segmento ${index + 1}: ${segmento.segmento}`,\n            ColunaB: `Quantidade de Veículos: ${segmento.quantidade_veiculos}`\n        });\n    });\n} else {\n    outputData.push({ ColunaA: \"Dados de Segmentos não disponíveis no output JSON.\" });\n}\n\n// === FIM DOS NOVOS ITENS ===\n\n// 7. TOP 3 ESTADOS (originalmente 9)\noutputData.push({ ColunaA: \"\" });\noutputData.push({ ColunaA: \"TOP 3 ESTADOS:\", ColunaB: \"Detalhes\" });\n\ngeminiOutput.top_3_estados.forEach((estado, index) => {\n    outputData.push({\n        ColunaA: `Estado ${index + 1}: ${estado.estado}`,\n        ColunaB: `Quantidade de Empresas: ${estado.quantidade_empresas}`\n    });\n});\n\n// 8. RECOMENDAÇÕES DE AÇÃO (originalmente 4)\noutputData.push({ ColunaA: \"\" }); \noutputData.push({ ColunaA: \"RECOMENDAÇÕES DE AÇÃO:\", ColunaB: \"Ação Prática\" });\n\ngeminiOutput.recomendacoes_acao.forEach((recomendacao, index) => {\n    outputData.push({ \n        ColunaA: `Recomendação ${index + 1}:`,\n        ColunaB: recomendacao\n    });\n});\n\n// 9. RELATÓRIO DE ANÁLISE ESTRATÉGICA (Cabeçalho) (originalmente 1)\noutputData.push({ ColunaA: \"\" }); // Adicionado para espaçar visualmente\noutputData.push({ \n    ColunaA: \"RELATÓRIO DE ANÁLISE ESTRATÉGICA\", \n    ColunaB: \"Data da Análise:\", \n    ColunaC: geminiOutput.data_analise \n});\n\n// 10. RESUMO EXECUTIVO (originalmente 2)\noutputData.push({ ColunaA: \"\" }); \noutputData.push({ ColunaA: \"RESUMO EXECUTIVO:\", ColunaB: geminiOutput.resumo_executivo });\n\n// 11. PRINCIPAIS TENDÊNCIAS (originalmente 3)\noutputData.push({ ColunaA: \"\" }); \noutputData.push({ ColunaA: \"PRINCIPAIS TENDÊNCIAS:\", ColunaB: \"Detalhes da Descoberta\" });\n\ngeminiOutput.principais_tendencias.forEach((tendencia, index) => {\n    // Tenta separar a chave do valor (ex: \"Tendência 1 (ICP Dominante): ...\")\n    const partes = tendencia.split(':');\n    const chave = partes[0] + \":\";\n    const valor = partes.slice(1).join(':').trim();\n    \n    outputData.push({ \n        ColunaA: chave, \n        ColunaB: valor \n    });\n});\n\n// Retorna o array de objetos para o n8n\nreturn outputData;\n\n// === FIM DA ORDEM SOLICITADA ===\n\n// Retorna o array de objetos formatados.\n// Este será o JSON que o nó Google Sheets irá ler.\nreturn outputData;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        688,
+        304
+      ],
+      "id": "15dafa4b-5bb4-403a-b3f0-c2d69e886c80",
+      "name": "Limpa, analisa, formata"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "14ecJRiHF3SpRRX3l5sQve6GFnC0yapNFY5yD8yK1guE",
+          "mode": "list",
+          "cachedResultName": "Input Hackathon - padrão",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14ecJRiHF3SpRRX3l5sQve6GFnC0yapNFY5yD8yK1guE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1740452111,
+          "mode": "list",
+          "cachedResultName": "Insights",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14ecJRiHF3SpRRX3l5sQve6GFnC0yapNFY5yD8yK1guE/edit#gid=1740452111"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "ColunaA",
+              "displayName": "ColunaA",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "ColunaB",
+              "displayName": "ColunaB",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "ColunaC",
+              "displayName": "ColunaC",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        864,
+        304
+      ],
+      "id": "e9aa3df8-43ab-4e26-b7aa-9f26583a7f12",
+      "name": "Aba Insights",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "K8IatToZKFMb9Ikj",
+          "name": "Google Sheets account 7"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const results = $input.all().map(item => {\n  // Garante que é string\n  let cnpjTexto = item.json['CNPJ'].toString();\n  \n  // Se o CNPJ tiver menos de 14 dígitos, adiciona zeros à esquerda (pad)\n  // Ex: 4308849000188 vira 04308849000188\n  cnpjTexto = cnpjTexto.padStart(14, '0');\n\n  // Agora pega os 8 primeiros caracteres corretos\n  const raiz = cnpjTexto.substring(0, 8);\n\n  return {\n    json: {\n      ...item.json,\n      // Converte para Inteiro para bater com o banco (int4)\n      raiz_cnpj_calculado: parseInt(raiz, 10) \n    }\n  };\n});\n\nreturn results;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        32,
+        16
+      ],
+      "id": "bf4b5f3d-ff73-4dfe-8904-7cde16746ae5",
+      "name": "Padroniza, extrai e converte"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Pega todos os itens\nconst items = $input.all();\n\n// Filtra nulos e junta com vírgula: \"12345, 67890, 11121\"\n// O filter(Boolean) remove zeros ou nulos indesejados se houver falha no passo anterior\nconst ids = items.map(i => i.json.raiz_cnpj_calculado).filter(Boolean).join(',');\n\nreturn [{\n  json: {\n    // Se por acaso não tiver nenhum ID, mandamos '0' para o SQL não dar erro de sintaxe \"IN ()\"\n    lista_cnpjs: ids || '0'\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        16
+      ],
+      "id": "43cf1179-0b05-4857-87ab-d91db4114f4d",
+      "name": "Extrai, filtra e concatena"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT\n    vp.raiz_cnpj,\n    MODE() WITHIN GROUP (ORDER BY vn.tipo_carroceria_desc) AS tipo_carroceria_mais_comum,\n    MODE() WITHIN GROUP (ORDER BY vn.segmento) AS segmento_mais_comum,\n    COUNT(*) as total_frota_identificada\nFROM\n    veiculos.placas_vinculadas vp\nJOIN\n    veiculos.nacional vn ON vp.placa_modelo_novo = vn.placa_modelo_novo\nWHERE\n    vp.raiz_cnpj IN ( {{ $json[\"lista_cnpjs\"] }} )\nGROUP BY\n    vp.raiz_cnpj;\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        464,
+        16
+      ],
+      "id": "d05f4fb0-44c2-4be9-a93c-054277eaf967",
+      "name": "Executa uma consulta SQL",
+      "credentials": {
+        "postgres": {
+          "id": "nCs1DpyepctKDBLy",
+          "name": "Postgres account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Acessa todos os itens (linhas) da saída do nó PostgreSQL anterior.\n// Cada 'item' é um objeto contendo as colunas da sua consulta SQL.\n// No N8N, a saída de um nó anterior é acessada através de $input.all()\n// para obter um array de itens. Se o nó anterior produz apenas um item,\n// você poderia usar $input.item.json.nomeDaColuna.\n// Como o PostgreSQL retorna várias linhas, usamos $input.all().\nconst postgresOutput = $input.all();\n\n// Array que irá armazenar os dados formatados para o Google Sheets.\nconst outputData = [];\n\n// Opcional: Adicionar um cabeçalho para as colunas na primeira linha da planilha.\n// Remova ou comente esta parte se sua planilha já tiver cabeçalhos ou se não quiser um.\noutputData.push({\n    ColunaA: \"Raiz CNPJ\",\n    ColunaB: \"Tipo Carroceria Mais Comum\",\n    ColunaC: \"Segmento Mais Comum\",\n    ColunaD: \"Total Frota Identificada\"\n});\n\n\n// Itera sobre cada registro (linha) que veio do nó PostgreSQL\nfor (const item of postgresOutput) {\n    // Cria um novo objeto para cada linha, mapeando as colunas do PostgreSQL\n    // para o formato \"ColunaA\", \"ColunaB\", \"ColunaC\", etc.,\n    // que é o formato esperado pelo nó Google Sheets para append.\n    outputData.push({\n        ColunaA: item.json.raiz_cnpj,\n        ColunaB: item.json.tipo_carroceria_mais_comum,\n        ColunaC: item.json.segmento_mais_comum,\n        ColunaD: item.json.total\n    });\n}\n\n// Retorna o array de objetos formatados.\n// Este será o JSON que o nó Google Sheets irá receber e adicionar à planilha.\nreturn outputData;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        16
+      ],
+      "id": "5a16dd4d-2bf3-4e49-8aa8-4d13da13354e",
+      "name": "Mapeia e formata"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "14ecJRiHF3SpRRX3l5sQve6GFnC0yapNFY5yD8yK1guE",
+          "mode": "list",
+          "cachedResultName": "Input Hackathon - padrão",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14ecJRiHF3SpRRX3l5sQve6GFnC0yapNFY5yD8yK1guE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Empresa",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/14ecJRiHF3SpRRX3l5sQve6GFnC0yapNFY5yD8yK1guE/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "Raiz CNPJ"
+          ],
+          "schema": [
+            {
+              "id": "CNPJ",
+              "displayName": "CNPJ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Razão Social",
+              "displayName": "Razão Social",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Raiz CNPJ",
+              "displayName": "Raiz CNPJ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Nome Fantasia",
+              "displayName": "Nome Fantasia",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Matriz",
+              "displayName": "Matriz",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Quantidade de Filiais",
+              "displayName": "Quantidade de Filiais",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Situação Cadastral",
+              "displayName": "Situação Cadastral",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Natureza Jurídica",
+              "displayName": "Natureza Jurídica",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Público ou Privada",
+              "displayName": "Público ou Privada",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Data de Abertura",
+              "displayName": "Data de Abertura",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Setor",
+              "displayName": "Setor",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CNAE Principal Subclasse",
+              "displayName": "CNAE Principal Subclasse",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CNAE Principal Desc. Seção",
+              "displayName": "CNAE Principal Desc. Seção",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CNAE Principal Desc. Divisão",
+              "displayName": "CNAE Principal Desc. Divisão",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CNAE Principal Desc. Grupo",
+              "displayName": "CNAE Principal Desc. Grupo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CNAE Principal Desc. Classe",
+              "displayName": "CNAE Principal Desc. Classe",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CNAE Principal Desc. Subclasse",
+              "displayName": "CNAE Principal Desc. Subclasse",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "UF",
+              "displayName": "UF",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Município",
+              "displayName": "Município",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CEP",
+              "displayName": "CEP",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Endereço",
+              "displayName": "Endereço",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Bairro",
+              "displayName": "Bairro",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Latitude",
+              "displayName": "Latitude",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Longitude",
+              "displayName": "Longitude",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Capital Social",
+              "displayName": "Capital Social",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Forma de Tributação",
+              "displayName": "Forma de Tributação",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Faixa de Funcionários Grupo",
+              "displayName": "Faixa de Funcionários Grupo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Faixa de Faturamento Grupo",
+              "displayName": "Faixa de Faturamento Grupo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Estimativa de Frota Total Grupo",
+              "displayName": "Estimativa de Frota Total Grupo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Estimativa Frota de Caminhão Grupo",
+              "displayName": "Estimativa Frota de Caminhão Grupo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Estimativa Frota de Ônibus Grupo",
+              "displayName": "Estimativa Frota de Ônibus Grupo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Estimativa de Frota de Automóvel Grupo",
+              "displayName": "Estimativa de Frota de Automóvel Grupo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Estimativa de Frota de Moto Grupo",
+              "displayName": "Estimativa de Frota de Moto Grupo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Estimativa de Frota de Trator Grupo",
+              "displayName": "Estimativa de Frota de Trator Grupo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Linkedin Melhor Resultado",
+              "displayName": "Linkedin Melhor Resultado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Facebook Melhor Resultado",
+              "displayName": "Facebook Melhor Resultado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Instagram Melhor Resultado",
+              "displayName": "Instagram Melhor Resultado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ColunaA",
+              "displayName": "ColunaA",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "ColunaB",
+              "displayName": "ColunaB",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "ColunaC",
+              "displayName": "ColunaC",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "ColunaD",
+              "displayName": "ColunaD",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        864,
+        16
+      ],
+      "id": "f42baf3e-b2b6-46b3-9d88-140792153ec5",
+      "name": "Aba Empresas",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "K8IatToZKFMb9Ikj",
+          "name": "Google Sheets account 7"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Aba Empresas - Total",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Aba Empresas - Veículos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Limpa, analisa, formata",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aba Empresas - Veículos": {
+      "main": [
+        [
+          {
+            "node": "Padroniza, extrai e converte",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aba Empresas - Total": {
+      "main": [
+        [
+          {
+            "node": "Processa e formata",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Processa e formata": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limpa, analisa, formata": {
+      "main": [
+        [
+          {
+            "node": "Aba Insights",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Padroniza, extrai e converte": {
+      "main": [
+        [
+          {
+            "node": "Extrai, filtra e concatena",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extrai, filtra e concatena": {
+      "main": [
+        [
+          {
+            "node": "Executa uma consulta SQL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Executa uma consulta SQL": {
+      "main": [
+        [
+          {
+            "node": "Mapeia e formata",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mapeia e formata": {
+      "main": [
+        [
+          {
+            "node": "Aba Empresas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "81d1f661-f605-4196-b309-cf8a7b949180",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3309995f6d1ee7e83d73faad4eb9c7ee7a358243dfe7f3be4c43d3206238e98a"
+  },
+  "id": "AgV4mUjK42wrkBS5",
+  "tags": []
+}
